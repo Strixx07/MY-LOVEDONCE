@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#100c10">
+
+    <title>A Year With You | 2026 — 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=
+    Cormorant+Garamond:wght@400;500;600;700&family=
+    DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="passwordScreen">
+    <div id="websiteContent" style="display: none;"></div>
+    <h1>OUR LITTLE WORLD ❤️</h1>
+    <p>Enter our secret password</p>
+
+    <input type="password" id="sitePassword"
+    placeholder="Enter Password">
+
+    <button onclick="checkPassword()">UNLOCK ❤️</button>
+
+    <p id="error"></p>
+</div>
+
+    <div class="stars" id="stars"></div>
+
+    <header class="topbar">
+        <span class="brand">A YEAR WITH YOU</span>
+        <span id="pageCount">01 / 07</span>
+    </header>
+
+    <main>
+
+        <!-- PAGE 1: OPENING -->
+        <section class="page active" id="page1">
+
+            <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+            <h1>
+                Before the year<br>
+                <em>ends...</em>
+            </h1>
+
+            <p class="subtitle">
+                There is a story I never want to forget.
+            </p>
+
+            <button class="primary-btn" onclick="nextPage()">
+                OPEN OUR STORY ✦
+            </button>
+
+            <p class="small-note">Made with love • December 2026</p>
+
+        </section>
+
+        <!-- PAGE 2: 2026 RECAP -->
+        <section class="page" id="page2">
+
+            <p class="eyebrow">CHAPTER ONE</p>
+
+            <h2>Our little universe<br><em>of 2026.</em></h2>
+
+            <p class="body-text">
+                2026 wasn't just another year on the calendar.
+                It was a collection of moments, conversations,
+                laughter, little surprises and memories that
+                made ordinary days feel special.
+            </p>
+
+            <div class="memory-card">
+                <span>THE YEAR WE MADE MEMORIES</span>
+                <h3>365 days.</h3>
+                <h3>Countless little moments.</h3>
+                <p>And a story worth remembering.</p>
+            </div>
+
+            <button class="primary-btn" onclick="nextPage()">
+                WHAT COMES NEXT? →
+            </button>
+
+        </section>
+
+        <!-- PAGE 3: 2027 -->
+        <section class="page" id="page3">
+
+            <p class="eyebrow">CHAPTER TWO</p>
+
+            <h1>Hello,<br><em>2027.</em></h1>
+
+            <p class="subtitle">
+                A new chapter. A thousand new possibilities.
+            </p>
+
+            <div class="year-number">2027</div>
+
+            <p class="body-text">
+                May this year bring you happiness, courage,
+                beautiful opportunities and every little
+                thing your heart has been wishing for.
+            </p>
+
+            <button class="primary-btn" onclick="nextPage()">
+                A LITTLE MORE ABOUT YOU →
+            </button>
+
+        </section>
+
+        <!-- PAGE 4: FOUR PORTRAITS -->
+        <section class="page" id="page4">
+
+            <p class="eyebrow">CHAPTER THREE</p>
+
+            <h2>Four frames.<br><em>Endless admiration.</em></h2>
+
+            <div class="portrait-grid">
+
+                <img src="images/portrait1.jpg"
+                     alt="Portrait one">
+
+                <img src="images/portrait2.jpg"
+                     alt="Portrait two">
+
+                <img src="images/portrait3.jpg"
+                     alt="Portrait three">
+
+                <img src="images/portrait4.jpg"
+                     alt="Portrait four">
+
+            </div>
+
+            <p class="subtitle">
+                Four photographs, each holding its own little story.
+            </p>
+
+            <button class="primary-btn" onclick="nextPage()">
+                ONE LETTER FOR YOU →
+            </button>
+
+        </section>
+
+        <!-- PAGE 5: LONG LETTER -->
+        <section class="page" id="page5">
+
+            <p class="eyebrow">A LETTER FROM MY HEART</p>
+
+            <h2>Dear <em>Madam Ji,</em></h2>
+
+            <article class="letter">
+
+                <p>
+                    As this year comes to an end, I wanted to
+                    create something different for you.
+                    Something that you could open and revisit
+                    whenever you wanted.
+                </p>
+
+                <p>
+                    I don't know how to put every little
+                    feeling into words, but I do know that
+                    having you as a part of my journey has
+                    made so many moments meaningful.
+                </p>
+
+                <p>
+                    Thank you for every conversation,
+                    every laugh, every little memory and
+                    for being the person you are.
+                </p>
+
+                <p>
+                    I hope 2027 gives you countless reasons
+                    to smile. I hope your dreams come closer,
+                    your hard work finds its reward, and
+                    you never forget how much potential
+                    you carry within yourself.
+                </p>
+
+                <p>
+                    Whatever new challenges this year brings,
+                    may you always find the strength to
+                    face them and the courage to keep going.
+                </p>
+
+                <p>
+                    Here's to more memories, more adventures,
+                    more silly conversations and more beautiful
+                    chapters ahead.
+                </p>
+
+                <p class="signature">
+                    With all my best wishes,<br>
+                    Yours, always. ♡
+                </p>
+
+            </article>
+
+            <button class="primary-btn" onclick="nextPage()">
+                RELIVE OUR MEMORIES →
+            </button>
+
+        </section>
+
+        <!-- PAGE 6: GALLERY -->
+        <section class="page" id="page6">
+
+            <p class="eyebrow">OUR LITTLE ARCHIVE</p>
+
+            <h2>Memories that<br><em>stay forever.</em></h2>
+
+            <div class="gallery" id="gallery">
+
+                <img src="images/memory1.jpg"
+                     alt="2026 memory">
+
+                <img src="images/memory2.jpg"
+                     alt="2026 memory">
+
+                <img src="images/memory3.jpg"
+                     alt="2026 memory">
+
+                <img src="images/memory4.jpg"
+                     alt="2026 memory">
+
+            </div>
+
+            <p class="subtitle">
+                Every picture has a story. Every story has a place.
+            </p>
+
+            <button class="primary-btn" onclick="nextPage()">
+                ONE LAST THING... →
+            </button>
+
+        </section>
+
+        <!-- PAGE 7: ENDING -->
+        <section class="page" id="page7">
+
+            <p class="eyebrow">THE BEGINNING OF ANOTHER CHAPTER</p>
+
+            <h1>To every year<br><em>after this.</em></h1>
+
+            <p class="body-text">
+                May your days be brighter, your dreams bigger,
+                and your heart always full of hope.
+            </p>
+
+            <div class="final-message">
+                <span>2026 WAS A BEAUTIFUL CHAPTER.</span>
+                <h2>2027, let's make it unforgettable.</h2>
+                <span>HAPPY NEW YEAR, MADAM JI ♡</span>
+            </div>
+
+            <button class="primary-btn"
+                    onclick="goToPage(1)">
+                READ OUR STORY AGAIN ↻
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- NAVIGATION -->
+    <footer class="navigation">
+
+        <button id="prevBtn" onclick="prevPage()">
+            ← BACK
+        </button>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <button id="nextBtn" onclick="nextPage()">
+            NEXT →
+        </button>
+
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+    <button id="closeLightbox" aria-label="Close">×</button>
+    <img id="lightboxImage" src="" alt="Memory enlarged">
+</div>
+
+    <!-- MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn"
+            onclick="toggleMusic()">
+        ♫ MUSIC OFF
+    </button>
+
+    <script src="script.js"></script>
+
+    </div>
+</body>
+</html>

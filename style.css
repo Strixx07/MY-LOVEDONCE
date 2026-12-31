@@ -1,0 +1,497 @@
+
+:root {
+    --bg: #100c10;
+    --wine: #6d283e;
+    --cream: #f4e8dc;
+    --gold: #c9a879;
+    --muted: #a99ba0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 30%,
+        rgba(109,40,62,.22), transparent 55%),
+        radial-gradient(ellipse at 80% 80%,
+        rgba(201,168,121,.08), transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff1d7;
+    border-radius: 50%;
+    opacity: .5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: .85; transform: scale(1.5); }
+}
+
+/* HEADER */
+
+.topbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 24px 7%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.brand {
+    color: var(--gold);
+}
+
+/* PAGES */
+
+main {
+    min-height: 100vh;
+}
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 115px 22px 115px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0;
+}
+
+.page.active {
+    display: flex;
+    animation: appear .8s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 9px;
+    margin-bottom: 30px;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(55px, 11vw, 105px);
+    line-height: .95;
+}
+
+h2 {
+    font-size: clamp(40px, 8vw, 70px);
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+h1 em, h2 em {
+    color: var(--gold);
+    font-weight: 400;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-top: 25px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.body-text {
+    color: #c8b9be;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 540px;
+    margin: 22px auto;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+    margin-top: 38px;
+    padding: 16px 26px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: var(--wine);
+    border-color: var(--wine);
+    transform: translateY(-3px);
+}
+
+.small-note {
+    margin-top: 45px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* YEAR RECAP */
+
+.memory-card {
+    margin-top: 25px;
+    width: min(100%, 430px);
+    padding: 35px 20px;
+    background: rgba(109,40,62,.15);
+    border: 1px solid rgba(201,168,121,.25);
+}
+
+.memory-card span,
+.memory-card p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.memory-card h3 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+/* 2027 */
+
+.year-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(70px, 15vw, 145px);
+    color: rgba(201,168,121,.13);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+/* PORTRAITS */
+
+.portrait-grid {
+    width: min(100%, 490px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin: 20px auto;
+}
+
+.portrait-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border: 1px solid rgba(201,168,121,.35);
+    padding: 5px;
+    background: rgba(255,255,255,.04);
+    transition: transform .4s;
+}
+
+.portrait-grid img:hover {
+    transform: scale(1.035);
+}
+
+/* LETTER */
+
+.letter {
+    width: min(100%, 600px);
+    padding: 30px 25px;
+    background: #eee2d4;
+    color: #3b2930;
+    text-align: left;
+    line-height: 1.9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.2);
+}
+
+.letter p {
+    margin-bottom: 20px;
+}
+
+.signature {
+    color: #78364b;
+    font-style: italic;
+    text-align: right;
+    margin-top: 35px;
+}
+
+/* GALLERY */
+
+.gallery {
+    width: min(100%, 650px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 1px solid rgba(201,168,121,.3);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.025);
+    filter: brightness(1.12);
+}
+
+/* FINAL PAGE */
+
+.final-message {
+    margin-top: 35px;
+    padding: 35px 15px;
+    border-top: 1px solid rgba(201,168,121,.3);
+    border-bottom: 1px solid rgba(201,168,121,.3);
+    width: min(100%, 520px);
+}
+
+.final-message span {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.final-message h2 {
+    font-size: 37px;
+    margin: 22px 0;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 7%;
+    background: rgba(16,12,16,.92);
+    backdrop-filter: blur(12px);
+}
+
+.navigation button {
+    border: none;
+    background: none;
+    color: var(--cream);
+    font-size: 9px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.progress-track {
+    height: 2px;
+    flex: 1;
+    background: #40353a;
+}
+
+#progressBar {
+    height: 100%;
+    width: 14.28%;
+    background: var(--gold);
+    transition: width .4s;
+}
+
+/* MUSIC */
+
+.music-btn {
+    position: fixed;
+    top: 65px;
+    right: 7%;
+    background: transparent;
+    border: 1px solid rgba(201,168,121,.35);
+    color: var(--gold);
+    padding: 9px 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .page {
+        padding: 120px 20px 110px;
+    }
+
+    .portrait-grid img {
+        height: 180px;
+    }
+
+    .gallery img {
+        height: 155px;
+    }
+
+    .letter {
+        padding: 25px 20px;
+        font-size: 18px;
+    }
+
+    .navigation {
+        gap: 12px;
+        padding: 17px 5%;
+    }
+
+    .music-btn {
+        top: 62px;
+        right: 5%;
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8,5,8,.96);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 1px solid var(--gold);
+}
+
+#closeLightbox {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* PASSWORD SCREEN */
+
+#passwordScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(135deg, #190609, #4b101e, #190609);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #e8c477;
+    text-align: center;
+    font-family: Georgia, serif;
+    padding: 20px;
+}
+
+#passwordScreen h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+#passwordScreen p {
+    color: #f5d9a0;
+}
+
+#sitePassword {
+    padding: 14px;
+    width: 240px;
+    border: 1px solid #d6ad60;
+    border-radius: 8px;
+    background: #260b12;
+    color: white;
+    text-align: center;
+    outline: none;
+}
+
+#passwordScreen button {
+    margin-top: 18px;
+    padding: 13px 30px;
+    background: #d6ad60;
+    color: #270b12;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#error {
+    color: #ff8c8c !important;
+}
